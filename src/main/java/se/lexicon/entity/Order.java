@@ -23,6 +23,7 @@ public class Order
     
     private Instant orderDate;
     
+    @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
     @ManyToOne(fetch = FetchType.LAZY)
