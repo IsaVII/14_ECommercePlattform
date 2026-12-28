@@ -29,12 +29,14 @@ public class Order
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
     
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "order_id", nullable = false)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<OrderItem> items;
 
     @PrePersist
     protected void onCreate() {
+        if (items == null || items.isEmpty()) {
+            throw new IllegalStateException("An order must contain at least one order item.");
+        }
         orderDate = Instant.now();
     }
 }
