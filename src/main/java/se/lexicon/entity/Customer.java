@@ -24,11 +24,14 @@ public class Customer {
     @Column(nullable = false, length = 100)
     private String lastName;
     private String email;
+    
     @Column(nullable = false, unique = true, length = 150)
     private Instant createdAt;
+    
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "address_id", nullable = false)
     private Address address;
+    
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "profile_id")
     private UserProfile profile;
