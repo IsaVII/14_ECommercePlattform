@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -23,4 +24,7 @@ public class Promotion {
     private String code;
     private LocalDate startDate;
     private LocalDate endDate;
+
+    @ManyToMany(mappedBy = "promotions", fetch = FetchType.LAZY)
+    private Set<Product> products;
 }
