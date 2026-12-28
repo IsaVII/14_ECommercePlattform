@@ -12,6 +12,8 @@ import java.util.List;
 @Getter
 @EqualsAndHashCode
 @ToString
+
+@Entity
 @Table(name = "orders")
 public class Order 
 {

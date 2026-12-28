@@ -13,6 +13,7 @@ import java.util.Set;
 @Getter
 @EqualsAndHashCode
 @ToString
+@Entity
 @Table(name = "products")
 public class Product {
 
@@ -22,8 +23,8 @@ public class Product {
     private String name;
     private List<String> imageUrls;
     private BigDecimal price;
-    
-    @ManyToOne(cascade = CascadeType.ALL)
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
     

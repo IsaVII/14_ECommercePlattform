@@ -1,10 +1,7 @@
 package se.lexicon.entity;
 
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -15,6 +12,8 @@ import java.time.LocalDate;
 @Getter
 @EqualsAndHashCode
 @ToString
+@Entity
+
 @Table(name = "promotions")
 public class Promotion {
 
