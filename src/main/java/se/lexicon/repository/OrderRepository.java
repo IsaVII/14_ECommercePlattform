@@ -15,7 +15,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByCustomerId(Long customerId);
 
     @EntityGraph(attributePaths = "items")
-    List<Order> findByOrderStatusWithItems(OrderStatus orderStatus);
+    List<Order> findByOrderStatus(OrderStatus orderStatus);
 
     List<Order> findByOrderDateAfter(Instant dateTime);
 
